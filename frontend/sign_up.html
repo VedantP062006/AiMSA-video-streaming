@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up — AiMSA Platform</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <style>
+    .role-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .role-option {
+      border: 2px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 16px 12px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.25s ease;
+      background: rgba(255, 255, 255, 0.04);
+      position: relative;
+    }
+
+    .role-option input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .role-option:hover {
+      border-color: rgba(31, 160, 255, 0.4);
+      background: rgba(31, 160, 255, 0.06);
+    }
+
+    .role-option.selected {
+      border-color: #1fa0ff;
+      background: rgba(31, 160, 255, 0.12);
+      box-shadow: 0 0 20px rgba(31, 160, 255, 0.2);
+    }
+
+    .role-option .role-icon {
+      font-size: 28px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .role-option .role-name {
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .role-option .role-desc {
+      color: rgba(255, 255, 255, 0.45);
+      font-size: 11px;
+      line-height: 1.4;
+    }
+
+    .role-option.selected .role-name {
+      color: #60c8ff;
+    }
+
+    .role-option.selected .role-icon {
+      filter: drop-shadow(0 0 8px rgba(31, 160, 255, 0.6));
+    }
+
+    .role-check {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      color: #1fa0ff;
+      font-size: 14px;
+      display: none;
+    }
+
+    .role-option.selected .role-check {
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="auth-page">
+    <div class="auth-card" style="max-width: 500px;">
+      <div class="auth-logo">
+        <img src="Capture.PNG" alt="AiMSA Logo">
+        <h2>Club Member Registration</h2>
+        <p>Create an account to upload & manage videos</p>
+      </div>
+
+      <form class="auth-form" id="signup-form" autocomplete="off" novalidate>
+        <div class="form-group">
+          <label for="name"><i class="fa-solid fa-user"></i> Full Name</label>
+          <input type="text" id="name" placeholder="Your full name" required>
+        </div>
+        <div class="form-group">
+          <label for="email"><i class="fa-solid fa-envelope"></i> Email</label>
+          <input type="email" id="email" placeholder="your@email.com" required>
+        </div>
+        <div class="form-group">
+          <label for="password"><i class="fa-solid fa-lock"></i> Password</label>
+          <input type="password" id="password" placeholder="Min. 6 characters" required>
+        </div>
+        <div class="form-group">
+          <label for="confirm-password"><i class="fa-solid fa-lock"></i> Confirm Password</label>
+          <input type="password" id="confirm-password" placeholder="Repeat password" required>
+        </div>
+
+        <div class="form-group" style="margin-bottom:20px; text-align:center;">
+          <div
+            style="background:rgba(31,160,255,0.1); border:1px solid rgba(31,160,255,0.2); border-radius:10px; padding:12px; font-size:13px; color:rgba(255,255,255,0.8);">
+            <i class="fa-solid fa-circle-info" style="color:var(--blue); margin-right:4px;"></i>
+            <strong>Note:</strong> Students do not need an account to watch videos or leave feedback.
+          </div>
+        </div>
+
+        <div id="form-error"
+          style="background:rgba(224,62,62,0.15); color:#ff6b6b; border-radius:8px; padding:10px 14px; font-size:13px; margin-bottom:14px; display:none;">
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="signup-btn"
+          style="width:100%; height:44px; font-size:15px; border-radius:10px;">
+          <i class="fa-solid fa-user-plus"></i> Create Account
+        </button>
+      </form>
+
+      <div class="auth-links">Already have an account? <a href="sign_in.html">Sign In</a></div>
+      <div class="auth-links" style="margin-top:8px;">
+        <a href="index.html" style="color:rgba(255,255,255,0.35); font-size:12px;">← Back to Home</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    // Role selector UI
+    document.querySelectorAll('.role-option').forEach(opt => {
+      opt.addEventListener('click', () => {
+        document.querySelectorAll('.role-option').forEach(o => o.classList.remove('selected'));
+        opt.classList.add('selected');
+      });
+    });
+
+    document.getElementById('signup-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('form-error');
+      const btn = document.getElementById('signup-btn');
+      errEl.style.display = 'none';
+
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const pass = document.getElementById('password').value;
+      const confirm = document.getElementById('confirm-password').value;
+
+      if (!name || !email || !pass || !confirm) {
+        errEl.textContent = 'Please fill in all fields.'; errEl.style.display = 'block'; return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        errEl.textContent = 'Invalid email address.'; errEl.style.display = 'block'; return;
+      }
+      if (pass.length < 6) {
+        errEl.textContent = 'Password must be at least 6 characters.'; errEl.style.display = 'block'; return;
+      }
+      if (pass !== confirm) {
+        errEl.textContent = 'Passwords do not match.'; errEl.style.display = 'block'; return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Creating account…';
+
+      try {
+        const res = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ name, email, password: pass })
+        });
+        const data = await res.json();
+        if (res.ok) {
+          showToast(`Welcome, ${data.name}! Registered as Club Member 🎬`, 'success');
+          setTimeout(() => window.location.href = '/index.html', 1400);
+        } else {
+          errEl.textContent = data.error || 'Registration failed';
+          errEl.style.display = 'block';
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fa-solid fa-user-plus"></i> Create Account';
+        }
+      } catch (_) {
+        errEl.textContent = 'Cannot connect to server.';
+        errEl.style.display = 'block';
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-user-plus"></i> Create Account';
+      }
+    });
+  </script>
+</body>
+
+</html>

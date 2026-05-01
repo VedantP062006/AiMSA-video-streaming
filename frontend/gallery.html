@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AiMSA Video Streaming Platform — Gallery</title>
+  <meta name="description" content="AiMSA Photo Gallery with Category Filtering.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <style>
+    /* ── GALLERY LAYOUT OVERRIDES ────────────────────────────── */
+    body {
+      background: var(--bg-primary);
+    }
+
+    .gallery-page {
+      margin-left: var(--sidebar-w);
+      min-height: calc(100vh - var(--navbar-h));
+      padding: 40px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ── HERO TEXT ───────────────────────────────────────────── */
+    .hero-title {
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 900;
+      color: var(--text-heading);
+      line-height: 1.15;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 600px;
+      text-align: center;
+      line-height: 1.7;
+      margin-bottom: 40px;
+    }
+
+    /* ── FILTER BUTTONS ──────────────────────────────────────── */
+    .filter-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-light);
+      padding: 10px 24px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .filter-btn:hover {
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+    }
+
+    .filter-btn.active {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+      box-shadow: 0 8px 24px rgba(31, 160, 255, 0.3);
+    }
+
+    /* ── CSS GRID FOR IMAGES ─────────────────────────────────── */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+      width: 100%;
+      max-width: 1200px;
+    }
+
+    .gallery-item {
+      position: relative;
+      background: var(--bg-card);
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      box-shadow: var(--card-shadow);
+      border: 1px solid var(--border-light);
+      cursor: pointer;
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease;
+      /* Initial state for JS animation */
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .gallery-item.hidden {
+      display: none;
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.05);
+      z-index: 10;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 60%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 20px;
+      color: #fff;
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+
+    .overlay-category {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--blue-light);
+      margin-bottom: 4px;
+      transform: translateY(10px);
+      transition: transform 0.3s ease 0.1s;
+    }
+
+    .overlay-title {
+      font-size: 18px;
+      font-weight: 700;
+      transform: translateY(10px);
+      transition: transform 0.3s ease 0.15s;
+    }
+
+    .gallery-item:hover .overlay-category,
+    .gallery-item:hover .overlay-title {
+      transform: translateY(0);
+    }
+
+    /* Modal for Image Preview */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(0, 0, 0, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .lightbox-modal.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .lightbox-img {
+      max-width: 90%;
+      max-height: 90vh;
+      border-radius: 8px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+      transform: scale(0.9);
+      transition: transform 0.3s ease;
+    }
+
+    .lightbox-modal.active .lightbox-img {
+      transform: scale(1);
+    }
+
+    .close-lightbox {
+      position: absolute;
+      top: 24px;
+      right: 32px;
+      color: #fff;
+      font-size: 32px;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+
+    .close-lightbox:hover {
+      color: var(--blue);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .gallery-page {
+        margin-left: 0;
+        padding: 24px 16px;
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav class="navbar">
+    <div class="nav-logo">
+      <img src="Capture.PNG" alt="AiMSA Logo">
+      <span>AiMSA<br>Video Platform</span>
+    </div>
+    <div class="nav-right">
+      <a href="index.html" class="nav-btn btn-glow"><i class="fa-solid fa-house"></i> Home</a>
+    </div>
+  </nav>
+
+  <!-- ── SIDEBAR ── -->
+  <div class="sidebar">
+    <nav>
+      <ul>
+        <li><a href="index.html"><i class="fa fa-house"></i> Home</a></li>
+        <li><a href="videos.html"><i class="fa-solid fa-film"></i> Videos</a></li>
+        <li><a href="gallery.html" class="active"><i class="fa-solid fa-images"></i> Gallery</a></li>
+        <li><a href="blog.html"><i class="fa fa-blog"></i> About AiMSA</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- ── MAIN CONTENT ── -->
+  <div class="gallery-page">
+    <h1 class="hero-title">Department Gallery</h1>
+    <p class="hero-sub">Explore highlights from our latest clubs, events, workshops, and student activities within the AiMSA community.</p>
+
+    <!-- Filters -->
+    <div class="filter-container" id="filterContainer">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="event">Events</button>
+      <button class="filter-btn" data-filter="seminar">Seminars</button>
+      <button class="filter-btn" data-filter="workshop">Workshops</button>
+      <button class="filter-btn" data-filter="activity">Student Activity</button>
+    </div>
+
+    <!-- Grid -->
+    <div class="gallery-grid" id="galleryGrid">
+      
+      <div class="gallery-item" data-category="event" onclick="openLightbox(this)">
+        <img src="event.png" alt="Annual Coding Event">
+        <div class="gallery-overlay">
+          <span class="overlay-category">Events</span>
+          <span class="overlay-title">Annual Coding Hackathon</span>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="seminar" onclick="openLightbox(this)">
+        <img src="seminar.png" alt="AI Research Seminar">
+        <div class="gallery-overlay">
+          <span class="overlay-category">Seminars</span>
+          <span class="overlay-title">AI Research Seminar</span>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="workshop" onclick="openLightbox(this)">
+        <img src="workshop.png" alt="Machine Learning Workshop">
+        <div class="gallery-overlay">
+          <span class="overlay-category">Workshops</span>
+          <span class="overlay-title">Hands-on ML Workshop</span>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="activity" onclick="openLightbox(this)">
+        <img src="stud_activity.png" alt="Student Club Meetup">
+        <div class="gallery-overlay">
+          <span class="overlay-category">Student Activity</span>
+          <span class="overlay-title">AiMSA Club Meetup</span>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="event" onclick="openLightbox(this)">
+        <img src="event.png" alt="Tech Fest">
+        <div class="gallery-overlay">
+          <span class="overlay-category">Events</span>
+          <span class="overlay-title">Tech Fest 2026</span>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="seminar" onclick="openLightbox(this)">
+        <img src="seminar.png" alt="Guest Lecture">
+        <div class="gallery-overlay">
+          <span class="overlay-category">Seminars</span>
+          <span class="overlay-title">Industry Expert Guest Lecture</span>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox-modal" id="lightboxModal">
+    <i class="fa-solid fa-xmark close-lightbox" id="closeLightbox"></i>
+    <img src="" alt="Enlarged view" class="lightbox-img" id="lightboxImg">
+  </div>
+
+  <script>
+    // Filtering Logic
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const galleryItems = document.querySelectorAll('.gallery-item');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Remove active class from all buttons
+        filterBtns.forEach(b => b.classList.remove('active'));
+        // Add active class to clicked button
+        btn.classList.add('active');
+
+        const filterValue = btn.getAttribute('data-filter');
+
+        galleryItems.forEach(item => {
+          if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+            item.classList.remove('hidden');
+            // Small animation reset
+            item.style.animation = 'none';
+            item.offsetHeight; /* trigger reflow */
+            item.style.animation = null; 
+            item.style.opacity = '1';
+            item.style.transform = 'scale(1)';
+          } else {
+            item.classList.add('hidden');
+            item.style.opacity = '0';
+            item.style.transform = 'scale(0.8)';
+          }
+        });
+      });
+    });
+
+    // Lightbox Logic
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const closeLightboxBtn = document.getElementById('closeLightbox');
+
+    function openLightbox(element) {
+      const imgSrc = element.querySelector('img').src;
+      lightboxImg.src = imgSrc;
+      lightboxModal.classList.add('active');
+    }
+
+    closeLightboxBtn.addEventListener('click', () => {
+      lightboxModal.classList.remove('active');
+    });
+
+    // Close lightbox on outside click
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) {
+        lightboxModal.classList.remove('active');
+      }
+    });
+  </script>
+</body>
+</html>

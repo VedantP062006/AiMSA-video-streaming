@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>President Upload Video — AiMSA Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ── NAVBAR ── -->
+    <nav class="navbar">
+        <div class="nav-logo">
+            <img src="Capture.PNG" alt="AiMSA Logo">
+            <span>AiMSA<br>Video Platform</span>
+        </div>
+        <form class="nav-search" id="nav-search-form">
+            <input type="search" id="nav-search-input" placeholder="Search videos…">
+            <button type="submit"><i class="fa fa-search"></i> Search</button>
+        </form>
+        <div class="nav-right">
+            <a href="videos.html" class="nav-icon" title="Browse Videos"><i class="fa-solid fa-play-circle"></i></a>
+            <a href="#" class="nav-icon"><i class="fa-solid fa-bell"></i></a>
+            <div id="nav-auth"><a href="sign_in.html" class="nav-btn"><i class="fa-solid fa-right-to-bracket"></i> Sign
+                    In</a></div>
+        </div>
+    </nav>
+
+    <!-- ── SIDEBAR ── -->
+    <div class="sidebar">
+        <nav>
+            <ul>
+                <li><a href="index.html"><i class="fa fa-house"></i> Home</a></li>
+                <li><a href="videos.html"><i class="fa-solid fa-film"></i> Videos</a></li>
+                <li><a href="blog.html"><i class="fa fa-blog"></i> About AiMSA</a></li>
+                <li><a href="contact.html"><i class="fa fa-envelope"></i> Contact Us</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- ── MAIN CONTENT ── -->
+    <div class="page-content">
+        <div class="page-header">
+            <h1><i class="fa-solid fa-cloud-arrow-up"></i> Upload Video</h1>
+            <p>Share your departmental videos, lectures, and events with the AiMSA community</p>
+        </div>
+
+        <div class="form-card">
+            <h2><i class="fa-solid fa-video"></i> Video Details</h2>
+
+            <!-- Not logged in notice -->
+            <div id="login-required"
+                style="display:none; background:#fff3cd; border:1px solid #ffc107; border-radius:10px; padding:18px 22px; margin-bottom:20px; color:#856404; align-items:flex-start; gap:12px;">
+                <i class="fa-solid fa-triangle-exclamation" style="font-size:22px;"></i>
+                <div><strong>Sign in required</strong><br>You must <a href="sign_in.html"
+                        style="color:var(--blue);font-weight:600;">sign in</a> as an AiMSA Club Member to upload videos.
+                </div>
+            </div>
+
+
+
+            <form id="upload-form" autocomplete="off">
+                <div class="form-group">
+                    <label for="title">Video Title <span style="color:#e03e3e">*</span></label>
+                    <input type="text" id="title" placeholder="e.g. Introduction to Machine Learning — Workshop 2024"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description"
+                        placeholder="Describe the video content, event details, speaker info…"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category <span style="color:#e03e3e">*</span></label>
+                    <select id="category" required>
+                        <option value="">— Select a category —</option>
+                        <option value="Workshop">Workshop</option>
+                        <option value="Event">Event</option>
+                        <option value="Tutorial">Tutorial</option>
+                        <option value="Seminar">Seminar</option>
+                        <option value="Lecture">Lecture</option>
+                        <option value="Hackathon">Hackathon</option>
+                        <option value="General">General</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="video-file">Video File <span style="color:#e03e3e">*</span> <small
+                            style="color:#888">(MP4/WebM/OGG, max 2GB)</small></label>
+                    <input type="file" id="video-file" accept="video/mp4,video/webm,video/ogg,video/quicktime" required>
+                    <div class="progress-wrap" id="upload-progress-wrap">
+                        <div class="progress-bar" id="upload-progress-bar"></div>
+                    </div>
+                    <div id="upload-status" style="font-size:13px; color:#888; margin-top:4px;"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="thumbnail-file">Thumbnail <small style="color:#888">(optional — JPG/PNG)</small></label>
+                    <input type="file" id="thumbnail-file" accept="image/*">
+                    <div id="thumb-preview" style="margin-top:10px; display:none;">
+                        <img id="thumb-img"
+                            style="max-width:200px; max-height:120px; border-radius:8px; border:2px solid #e0e6f0;"
+                            alt="Thumbnail preview">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="upload-btn" style="margin-top:8px;">
+                    <i class="fa-solid fa-cloud-arrow-up"></i> Upload Video
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        let currentUser = null;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            currentUser = await checkAuth();
+            const loginDiv = document.getElementById('login-required');
+            const uploadForm = document.getElementById('upload-form');
+            const uploadBtn = document.getElementById('upload-btn');
+
+            if (!currentUser) {
+                // Not logged in or not club_member
+                loginDiv.style.display = 'flex';
+                uploadForm.style.display = 'none';
+            }
+            // else: club_member — show form normally
+        });
+
+        // Thumbnail preview
+        document.getElementById('thumbnail-file').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    document.getElementById('thumb-img').src = ev.target.result;
+                    document.getElementById('thumb-preview').style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Upload form
+        document.getElementById('upload-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!currentUser) { showToast('Please sign in first', 'error'); return; }
+
+            const title = document.getElementById('title').value.trim();
+            const desc = document.getElementById('description').value.trim();
+            const category = document.getElementById('category').value;
+            const videoFile = document.getElementById('video-file').files[0];
+            const thumbFile = document.getElementById('thumbnail-file').files[0];
+
+            if (!title || !category || !videoFile) {
+                showToast('Please fill all required fields', 'error'); return;
+            }
+
+            const formData = new FormData();
+            formData.append('title', title);
+            formData.append('description', desc);
+            formData.append('category', category);
+            formData.append('video', videoFile);
+            if (thumbFile) formData.append('thumbnail', thumbFile);
+
+            const btn = document.getElementById('upload-btn');
+            const progressWrap = document.getElementById('upload-progress-wrap');
+            const progressBar = document.getElementById('upload-progress-bar');
+            const statusEl = document.getElementById('upload-status');
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Uploading…';
+            progressWrap.style.display = 'block';
+
+            // XHR for progress tracking
+            const xhr = new XMLHttpRequest();
+            xhr.open('POST', '/api/videos/upload');
+            xhr.withCredentials = true;
+
+            xhr.upload.addEventListener('progress', (e) => {
+                if (e.lengthComputable) {
+                    const pct = Math.round((e.loaded / e.total) * 100);
+                    progressBar.style.width = pct + '%';
+                    statusEl.textContent = `Uploading… ${pct}%`;
+                }
+            });
+
+            xhr.addEventListener('load', () => {
+                if (xhr.status === 200) {
+                    showToast('Video uploaded successfully! 🎉', 'success');
+                    statusEl.textContent = 'Upload complete!';
+                    setTimeout(() => window.location.href = '/videos.html', 1500);
+                } else {
+                    let msg = 'Upload failed';
+                    try { msg = JSON.parse(xhr.responseText).error || msg; } catch (_) { }
+                    showToast(msg, 'error');
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Upload Video';
+                }
+            });
+
+            xhr.addEventListener('error', () => {
+                showToast('Network error. Please try again.', 'error');
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Upload Video';
+            });
+
+            xhr.send(formData);
+        });
+    </script>
+</body>
+
+</html>

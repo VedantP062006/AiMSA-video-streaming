@@ -1,0 +1,342 @@
+/* =====================================================
+   Event Details Page — Premium Styles
+   ===================================================== */
+
+.event-detail {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* ── Back Link ──────────────────────────────────────── */
+.event-detail-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--primary);
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  transition: var(--transition);
+  padding: 8px 16px;
+  border-radius: 10px;
+  background: rgba(0, 225, 255, 0.05);
+  border: 1px solid rgba(0, 225, 255, 0.1);
+}
+
+.event-detail-back:hover {
+  background: rgba(0, 225, 255, 0.12);
+  transform: translateX(-4px);
+}
+
+/* ── Hero Image ─────────────────────────────────────── */
+.event-detail-hero {
+  position: relative;
+  width: 100%;
+  max-height: 420px;
+  overflow: hidden;
+  border-radius: 20px;
+  margin-bottom: 32px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+}
+
+.event-detail-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.event-detail-hero-overlay {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+
+.event-detail-badge {
+  padding: 8px 18px;
+  border-radius: 24px;
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  backdrop-filter: blur(12px);
+}
+
+.badge--paid {
+  background: linear-gradient(135deg, rgba(255, 170, 0, 0.92), rgba(255, 120, 0, 0.92));
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(255, 170, 0, 0.35);
+}
+
+.badge--free {
+  background: linear-gradient(135deg, rgba(40, 200, 120, 0.92), rgba(16, 185, 129, 0.92));
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(40, 200, 120, 0.35);
+}
+
+/* ── Content ────────────────────────────────────────── */
+.event-detail-content {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* ── Header ─────────────────────────────────────────── */
+.event-detail-header h1 {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--surface-heading);
+  margin-bottom: 14px;
+  line-height: 1.25;
+}
+
+.event-detail-meta-row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.event-detail-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--surface-muted);
+  padding: 6px 14px;
+  background: var(--surface-bg);
+  border: 1px solid var(--surface-border);
+  border-radius: 10px;
+}
+
+.event-detail-meta-item i {
+  color: var(--primary);
+  font-size: 14px;
+}
+
+/* ── Two-Column Grid ────────────────────────────────── */
+.event-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 28px;
+  align-items: start;
+}
+
+/* ── Description ────────────────────────────────────── */
+.event-detail-description {
+  background: var(--surface-bg);
+  border: 1px solid var(--surface-border);
+  border-radius: 18px;
+  padding: 30px;
+}
+
+.event-detail-description h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--surface-border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.event-detail-description p {
+  line-height: 1.85;
+  color: var(--surface-text);
+  white-space: pre-wrap;
+  font-size: 15px;
+}
+
+/* ── Sidebar ────────────────────────────────────────── */
+.event-detail-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: sticky;
+  top: calc(var(--navbar-h) + 20px);
+}
+
+/* ── Price Card ─────────────────────────────────────── */
+.event-detail-price-card {
+  background: var(--surface-bg);
+  border: 1px solid var(--surface-border);
+  border-radius: 18px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.price-card--paid {
+  border-color: rgba(255, 170, 0, 0.2);
+  background: linear-gradient(180deg, rgba(255, 170, 0, 0.04), var(--surface-bg));
+}
+
+.price-card--free {
+  border-color: rgba(40, 200, 120, 0.2);
+  background: linear-gradient(180deg, rgba(40, 200, 120, 0.04), var(--surface-bg));
+}
+
+.price-card-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--surface-muted);
+}
+
+.price-card-amount {
+  font-family: var(--font-heading);
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--surface-heading);
+}
+
+.price-card--free .price-card-amount {
+  color: #28c878;
+}
+
+/* ── INR Price Display ────────────────────────────────── */
+.price-card-inr {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  color: #ffa800;
+}
+
+.price-card-inr i {
+  font-size: 24px;
+}
+
+.price-card-currency-tag {
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.7;
+  color: var(--surface-muted);
+  align-self: center;
+}
+
+/* ── CTA Button ─────────────────────────────────────── */
+.event-detail-cta {
+  width: 100%;
+  padding: 14px 24px !important;
+  font-size: 15px !important;
+  border-radius: 14px !important;
+  justify-content: center;
+}
+
+.event-detail-cta--buy {
+  background: linear-gradient(135deg, #ff9500, #ff6b00) !important;
+  color: #fff !important;
+  border: none !important;
+}
+
+.event-detail-cta--buy:hover {
+  box-shadow: 0 8px 28px rgba(255, 149, 0, 0.35) !important;
+  transform: translateY(-3px) !important;
+}
+
+.event-detail-cta--register {
+  background: linear-gradient(135deg, #28c878, #10b981) !important;
+  color: #fff !important;
+  border: none !important;
+}
+
+.event-detail-cta--register:hover {
+  box-shadow: 0 8px 28px rgba(40, 200, 120, 0.35) !important;
+  transform: translateY(-3px) !important;
+}
+
+/* ── Rulebook Button ────────────────────────────────── */
+.event-detail-rulebook {
+  width: 100%;
+  padding: 12px 20px;
+  background: var(--surface-bg);
+  color: var(--primary) !important;
+  border: 1px solid var(--primary);
+  border-radius: 14px;
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: var(--transition);
+}
+
+.event-detail-rulebook:hover {
+  background: var(--primary);
+  color: #000 !important;
+  transform: translateY(-2px);
+}
+
+/* ── Error/Loading States ───────────────────────────── */
+.event-detail-loading,
+.event-detail-error {
+  text-align: center;
+  padding: 80px 24px;
+  color: var(--surface-muted);
+}
+
+.event-detail-loading i,
+.event-detail-error i {
+  font-size: 48px;
+  margin-bottom: 16px;
+  color: var(--primary);
+}
+
+.event-detail-error i {
+  color: #ff6b6b;
+}
+
+.event-detail-error h2 {
+  font-size: 20px;
+  color: var(--surface-heading);
+  margin-bottom: 18px;
+}
+
+/* ── Responsive ─────────────────────────────────────── */
+@media (max-width: 900px) {
+  .event-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .event-detail-sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .event-detail-header h1 {
+    font-size: 24px;
+  }
+
+  .event-detail-hero {
+    border-radius: 14px;
+    max-height: 260px;
+  }
+
+  .event-detail-meta-row {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .event-detail-description {
+    padding: 20px;
+  }
+
+  .event-detail-price-card {
+    padding: 20px;
+  }
+
+  .price-card-amount {
+    font-size: 28px;
+  }
+}

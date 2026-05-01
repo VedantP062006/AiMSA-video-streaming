@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Frequently Asked Questions about StreamVibe - Your premium video streaming platform. Get answers about subscriptions, streaming quality, and more." />
+  <title>FAQ - StreamVibe | Video Streaming Platform</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== CSS Reset & Variables ===== */
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-primary: #0a0a1a;
+      --bg-secondary: #12122a;
+      --bg-card: #1a1a3e;
+      --bg-card-hover: #222255;
+      --text-primary: #f0f0ff;
+      --text-secondary: #a0a0cc;
+      --accent: #7c3aed;
+      --accent-light: #a78bfa;
+      --accent-glow: rgba(124, 58, 237, 0.35);
+      --border: rgba(124, 58, 237, 0.2);
+      --border-active: rgba(124, 58, 237, 0.6);
+      --radius: 16px;
+      --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ===== Background Animation ===== */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 20%, rgba(124, 58, 237, 0.08) 0%, transparent 50%),
+                  radial-gradient(circle at 70% 80%, rgba(99, 102, 241, 0.06) 0%, transparent 50%),
+                  radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.04) 0%, transparent 60%);
+      animation: bgFloat 20s ease-in-out infinite;
+      z-index: -1;
+    }
+
+    @keyframes bgFloat {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      33% { transform: translate(2%, -2%) rotate(1deg); }
+      66% { transform: translate(-1%, 1%) rotate(-0.5deg); }
+    }
+
+    /* ===== Container ===== */
+    .faq-container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 60px 24px 80px;
+    }
+
+    /* ===== Header Section ===== */
+    .faq-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .faq-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.15), rgba(99, 102, 241, 0.1));
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 8px 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent-light);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .faq-badge svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .faq-header h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-light) 50%, var(--text-primary) 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 4s linear infinite;
+      margin-bottom: 16px;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% center; }
+      100% { background-position: -200% center; }
+    }
+
+    .faq-header p {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* ===== FAQ Items ===== */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .faq-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--accent);
+      border-radius: 4px 0 0 4px;
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .faq-item:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-active);
+      box-shadow: 0 4px 24px var(--accent-glow);
+      transform: translateY(-2px);
+    }
+
+    .faq-item.active {
+      border-color: var(--border-active);
+      box-shadow: 0 8px 32px var(--accent-glow);
+    }
+
+    .faq-item.active::before {
+      opacity: 1;
+    }
+
+    /* ===== Question Button ===== */
+    .faq-question {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 24px 28px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      color: var(--text-primary);
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.5;
+      transition: var(--transition);
+    }
+
+    .faq-question:hover {
+      color: var(--accent-light);
+    }
+
+    .faq-question:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+      border-radius: var(--radius);
+    }
+
+    .question-text {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .question-number {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--accent), #6366f1);
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    /* ===== Toggle Icon ===== */
+    .faq-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(124, 58, 237, 0.12);
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .faq-icon svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--accent-light);
+      transition: transform var(--transition);
+    }
+
+    .faq-item.active .faq-icon {
+      background: var(--accent);
+    }
+
+    .faq-item.active .faq-icon svg {
+      stroke: #fff;
+      transform: rotate(180deg);
+    }
+
+    /* ===== Answer Section ===== */
+    .faq-answer-wrapper {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .faq-answer {
+      padding: 0 28px 24px 78px;
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      line-height: 1.8;
+    }
+
+    .faq-answer p {
+      margin-bottom: 10px;
+    }
+
+    .faq-answer p:last-child {
+      margin-bottom: 0;
+    }
+
+    .faq-answer ul {
+      padding-left: 20px;
+      margin: 8px 0;
+    }
+
+    .faq-answer li {
+      margin-bottom: 6px;
+    }
+
+    /* ===== Contact CTA ===== */
+    .faq-cta {
+      text-align: center;
+      margin-top: 56px;
+      padding: 40px 28px;
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(99, 102, 241, 0.05));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .faq-cta h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .faq-cta p {
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .cta-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--accent), #6366f1);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 32px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px var(--accent-glow);
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 640px) {
+      .faq-container {
+        padding: 40px 16px 60px;
+      }
+
+      .faq-question {
+        padding: 20px 20px;
+        font-size: 0.95rem;
+      }
+
+      .faq-answer {
+        padding: 0 20px 20px 20px;
+      }
+
+      .question-number {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="faq-container">
+    <!-- Header -->
+    <header class="faq-header">
+      <div class="faq-badge">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01" />
+        </svg>
+        Help Center
+      </div>
+      <h1>Frequently Asked Questions</h1>
+      <p>Everything you need to know about StreamVibe. Can't find the answer you're looking for? Reach out to our support team.</p>
+    </header>
+
+    <!-- FAQ List -->
+    <div class="faq-list" id="faqList">
+
+      <!-- FAQ 1 -->
+      <div class="faq-item" id="faq-1">
+        <button class="faq-question" aria-expanded="false" aria-controls="answer-1" onclick="toggleFAQ(1)">
+          <span class="question-text">
+            <span class="question-number">01</span>
+            What is StreamVibe and how does it work?
+          </span>
+          <span class="faq-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </span>
+        </button>
+        <div class="faq-answer-wrapper" id="answer-1" role="region" aria-labelledby="faq-1">
+          <div class="faq-answer">
+            <p>StreamVibe is a premium video streaming platform that offers a vast library of movies, TV shows, documentaries, and original content. Simply create an account, choose a subscription plan, and start watching instantly on any device.</p>
+            <p>Our platform uses adaptive bitrate streaming technology to deliver the best possible video quality based on your internet connection speed.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ 2 -->
+      <div class="faq-item" id="faq-2">
+        <button class="faq-question" aria-expanded="false" aria-controls="answer-2" onclick="toggleFAQ(2)">
+          <span class="question-text">
+            <span class="question-number">02</span>
+            What subscription plans are available?
+          </span>
+          <span class="faq-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </span>
+        </button>
+        <div class="faq-answer-wrapper" id="answer-2" role="region" aria-labelledby="faq-2">
+          <div class="faq-answer">
+            <p>We offer three flexible subscription plans:</p>
+            <ul>
+              <li><strong>Basic Plan (₹149/month)</strong> — SD streaming on 1 device, access to full content library.</li>
+              <li><strong>Standard Plan (₹499/month)</strong> — Full HD streaming on up to 3 devices simultaneously, plus offline downloads.</li>
+              <li><strong>Premium Plan (₹799/month)</strong> — 4K Ultra HD + HDR on up to 5 devices, offline downloads, and early access to original content.</li>
+            </ul>
+            <p>All plans come with a 7-day free trial for new users.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ 3 -->
+      <div class="faq-item" id="faq-3">
+        <button class="faq-question" aria-expanded="false" aria-controls="answer-3" onclick="toggleFAQ(3)">
+          <span class="question-text">
+            <span class="question-number">03</span>
+            On which devices can I watch StreamVibe?
+          </span>
+          <span class="faq-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </span>
+        </button>
+        <div class="faq-answer-wrapper" id="answer-3" role="region" aria-labelledby="faq-3">
+          <div class="faq-answer">
+            <p>StreamVibe is available on a wide range of devices including:</p>
+            <ul>
+              <li>Web browsers (Chrome, Firefox, Safari, Edge)</li>
+              <li>Android and iOS smartphones & tablets</li>
+              <li>Smart TVs (Samsung, LG, Sony, and more)</li>
+              <li>Streaming devices (Roku, Amazon Fire Stick, Apple TV, Chromecast)</li>
+              <li>Gaming consoles (PlayStation, Xbox)</li>
+            </ul>
+            <p>Your watchlist, history, and preferences sync seamlessly across all devices.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ 4 -->
+      <div class="faq-item" id="faq-4">
+        <button class="faq-question" aria-expanded="false" aria-controls="answer-4" onclick="toggleFAQ(4)">
+          <span class="question-text">
+            <span class="question-number">04</span>
+            Can I download videos for offline viewing?
+          </span>
+          <span class="faq-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </span>
+        </button>
+        <div class="faq-answer-wrapper" id="answer-4" role="region" aria-labelledby="faq-4">
+          <div class="faq-answer">
+            <p>Yes! Standard and Premium plan subscribers can download movies and TV episodes for offline viewing on the StreamVibe mobile app. Downloaded content is available for up to 30 days and expires 48 hours after you start watching.</p>
+            <p>You can store up to 25 titles at a time on a single device. This feature is perfect for traveling or areas with limited internet connectivity.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ 5 -->
+      <div class="faq-item" id="faq-5">
+        <button class="faq-question" aria-expanded="false" aria-controls="answer-5" onclick="toggleFAQ(5)">
+          <span class="question-text">
+            <span class="question-number">05</span>
+            What video quality does StreamVibe support?
+          </span>
+          <span class="faq-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </span>
+        </button>
+        <div class="faq-answer-wrapper" id="answer-5" role="region" aria-labelledby="faq-5">
+          <div class="faq-answer">
+            <p>StreamVibe supports multiple streaming resolutions depending on your subscription:</p>
+            <ul>
+              <li><strong>Basic</strong> — Up to 720p (SD)</li>
+              <li><strong>Standard</strong> — Up to 1080p (Full HD)</li>
+              <li><strong>Premium</strong> — Up to 4K Ultra HD with HDR and Dolby Atmos audio</li>
+            </ul>
+            <p>Our adaptive bitrate technology automatically adjusts quality based on your internet speed to ensure smooth, buffer-free playback.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ 6 -->
+      <div class="faq-item" id="faq-6">
+        <button class="faq-question" aria-expanded="false" aria-controls="answer-6" onclick="toggleFAQ(6)">
+          <span class="question-text">
+            <span class="question-number">06</span>
+            How do I cancel my subscription?
+          </span>
+          <span class="faq-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </span>
+        </button>
+        <div class="faq-answer-wrapper" id="answer-6" role="region" aria-labelledby="faq-6">
+          <div class="faq-answer">
+            <p>You can cancel your subscription at any time from your Account Settings page. Navigate to <strong>Settings → Subscription → Cancel Plan</strong>. Your access will continue until the end of your current billing cycle — no extra charges will be applied.</p>
+            <p>If you change your mind, you can reactivate your plan anytime and pick up right where you left off with your watchlist and preferences intact.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ 7 -->
+      <div class="faq-item" id="faq-7">
+        <button class="faq-question" aria-expanded="false" aria-controls="answer-7" onclick="toggleFAQ(7)">
+          <span class="question-text">
+            <span class="question-number">07</span>
+            Is StreamVibe safe for kids?
+          </span>
+          <span class="faq-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </span>
+        </button>
+        <div class="faq-answer-wrapper" id="answer-7" role="region" aria-labelledby="faq-7">
+          <div class="faq-answer">
+            <p>Absolutely! StreamVibe includes a dedicated <strong>Kids Mode</strong> with age-appropriate content curated for children. Parents can set up individual kid profiles with content restrictions based on maturity ratings.</p>
+            <p>Additional parental controls include PIN-protected profile switching, viewing time limits, and the ability to block specific titles. All content in Kids Mode is reviewed and rated to ensure a safe viewing experience.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ 8 -->
+      <div class="faq-item" id="faq-8">
+        <button class="faq-question" aria-expanded="false" aria-controls="answer-8" onclick="toggleFAQ(8)">
+          <span class="question-text">
+            <span class="question-number">08</span>
+            What payment methods are accepted?
+          </span>
+          <span class="faq-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </span>
+        </button>
+        <div class="faq-answer-wrapper" id="answer-8" role="region" aria-labelledby="faq-8">
+          <div class="faq-answer">
+            <p>StreamVibe accepts a variety of secure payment methods:</p>
+            <ul>
+              <li>Credit & Debit Cards (Visa, Mastercard, American Express)</li>
+              <li>UPI (Google Pay, PhonePe, Paytm)</li>
+              <li>Net Banking</li>
+              <li>Digital Wallets</li>
+              <li>Prepaid gift cards</li>
+            </ul>
+            <p>All transactions are encrypted and processed through industry-standard secure payment gateways.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Contact CTA -->
+    <section class="faq-cta">
+      <h2>Still have questions?</h2>
+      <p>Our support team is available 24/7 to help you with anything.</p>
+      <a href="mailto:support@streamvibe.com" class="cta-button">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+        </svg>
+        Contact Support
+      </a>
+    </section>
+  </main>
+
+  <!-- ===== JavaScript ===== -->
+  <script>
+    /**
+     * Toggles the visibility of a FAQ answer.
+     * Implements accordion behavior — only one answer is open at a time.
+     * Uses smooth CSS max-height transition for the expand/collapse animation.
+     *
+     * @param {number} id - The FAQ item number to toggle
+     */
+    function toggleFAQ(id) {
+      const allItems = document.querySelectorAll('.faq-item');
+      const clickedItem = document.getElementById(`faq-${id}`);
+      const answerWrapper = document.getElementById(`answer-${id}`);
+      const questionBtn = clickedItem.querySelector('.faq-question');
+      const isCurrentlyActive = clickedItem.classList.contains('active');
+
+      // Close all open FAQ items first (accordion behavior)
+      allItems.forEach(item => {
+        item.classList.remove('active');
+        const wrapper = item.querySelector('.faq-answer-wrapper');
+        const btn = item.querySelector('.faq-question');
+        wrapper.style.maxHeight = null;       // Collapse the answer
+        btn.setAttribute('aria-expanded', 'false');
+      });
+
+      // If the clicked item was not already open, open it
+      if (!isCurrentlyActive) {
+        clickedItem.classList.add('active');
+        answerWrapper.style.maxHeight = answerWrapper.scrollHeight + 'px';
+        questionBtn.setAttribute('aria-expanded', 'true');
+      }
+    }
+
+    // Allow keyboard accessibility — Enter and Space trigger toggle
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          btn.click();
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

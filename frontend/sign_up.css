@@ -1,0 +1,112 @@
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #67a9e3, #1fa0ff);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+#sign_up {
+  background: white;
+  padding: 35px 40px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  width: 360px;
+  text-align: left;
+}
+
+#sign_up h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #1fa0ff;
+}
+
+label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  outline: none;
+  transition: 0.3s;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+input:focus {
+  border-color: #1fa0ff;
+  box-shadow: 0 0 6px rgba(31,160,255,0.4);
+}
+
+input[type="submit"],
+input[type="reset"] {
+  width: 48%;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  background: #1fa0ff;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 5px;
+}
+
+input[type="reset"] {
+  background: #888;
+  float: right;
+}
+
+input[type="submit"]:hover {
+  background: #0e7bd8;
+}
+
+input[type="reset"]:hover {
+  background: #666;
+}
+
+p {
+  font-size: 14px;
+  text-align: center;
+}
+
+p a {
+  color: #1fa0ff;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+p a:hover {
+  text-decoration: underline;
+}
+
+
+.home-btn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background: white;
+  color: #1fa0ff;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  transition: 0.3s ease;
+}
+
+.home-btn:hover {
+  background: #1fa0ff;
+  color: white;
+  transform: translateY(-1px);
+}

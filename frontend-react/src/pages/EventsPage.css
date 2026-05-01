@@ -1,0 +1,491 @@
+/* =====================================================
+   Events Page — Premium Styles
+   ===================================================== */
+
+/* ── Header ─────────────────────────────────────────── */
+.events-page {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.events-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface-bg);
+  border: 1px solid var(--surface-border);
+  border-radius: 20px;
+  padding: 32px 36px;
+  margin-bottom: 28px;
+  backdrop-filter: blur(16px);
+  box-shadow: var(--card-shadow);
+}
+
+.events-header-text h1 {
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--surface-heading);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.events-header-text h1 i {
+  color: var(--primary);
+  font-size: 28px;
+}
+
+.events-header-text p {
+  color: var(--surface-muted);
+  font-size: 15px;
+}
+
+.events-header-stats {
+  display: flex;
+  gap: 20px;
+}
+
+.events-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 20px;
+  background: rgba(0, 225, 255, 0.06);
+  border: 1px solid rgba(0, 225, 255, 0.12);
+  border-radius: 14px;
+  min-width: 72px;
+}
+
+.events-stat-num {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.events-stat-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--surface-muted);
+  margin-top: 2px;
+}
+
+/* ── Filter Tabs ────────────────────────────────────── */
+.events-filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.events-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: 30px;
+  border: 1px solid var(--border-glass);
+  background: var(--surface-bg);
+  color: var(--surface-muted);
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.events-filter-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: rgba(0, 225, 255, 0.06);
+  transform: translateY(-2px);
+}
+
+.events-filter-btn.active {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 4px 18px rgba(0, 225, 255, 0.25);
+}
+
+/* ── Events Grid ────────────────────────────────────── */
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 26px;
+}
+
+/* ── Event Card ─────────────────────────────────────── */
+.event-card {
+  background: var(--surface-bg);
+  border: 1px solid var(--surface-border);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+  transition: var(--transition);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  animation: cardFadeUp 0.5s ease both;
+}
+
+@keyframes cardFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.event-card:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: var(--surface-hover-shadow), 0 20px 40px rgba(0, 0, 0, 0.15);
+  border-color: rgba(0, 225, 255, 0.2);
+}
+
+.event-card--paid {
+  border-color: rgba(255, 170, 0, 0.15);
+}
+
+.event-card--paid:hover {
+  border-color: rgba(255, 170, 0, 0.35);
+  box-shadow: 0 20px 50px rgba(255, 170, 0, 0.08), 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* ── Badge (PAID/FREE) ──────────────────────────────── */
+.event-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  backdrop-filter: blur(10px);
+}
+
+.event-badge--paid {
+  background: linear-gradient(135deg, rgba(255, 170, 0, 0.9), rgba(255, 120, 0, 0.9));
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(255, 170, 0, 0.3);
+}
+
+.event-badge--free {
+  background: linear-gradient(135deg, rgba(40, 200, 120, 0.9), rgba(16, 185, 129, 0.9));
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(40, 200, 120, 0.3);
+}
+
+/* ── Card Image ─────────────────────────────────────── */
+.event-card-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.event-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.event-card:hover .event-card-image img {
+  transform: scale(1.06);
+}
+
+.event-card-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(0, 225, 255, 0.08), rgba(100, 60, 255, 0.06));
+  font-size: 48px;
+  color: var(--surface-muted);
+}
+
+.event-card-category {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ── Card Body ──────────────────────────────────────── */
+.event-card-body {
+  padding: 22px 24px 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.event-card-title {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--surface-heading);
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.event-card-desc {
+  font-size: 13px;
+  color: var(--surface-muted);
+  line-height: 1.6;
+  flex: 0;
+}
+
+/* ── Meta (date & time) ─────────────────────────────── */
+.event-card-meta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.event-card-date,
+.event-card-time {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--surface-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.event-card-date i,
+.event-card-time i {
+  color: var(--primary);
+  font-size: 13px;
+}
+
+/* ── Price Section ──────────────────────────────────── */
+.event-card-price-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: rgba(0, 225, 255, 0.04);
+  border: 1px solid rgba(0, 225, 255, 0.08);
+  border-radius: 12px;
+  margin-top: auto;
+}
+
+.event-card-price .price-amount {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--surface-heading);
+}
+
+.event-card-price--free .price-amount {
+  color: #28c878;
+  font-size: 18px;
+}
+
+.event-card--paid .event-card-price-section {
+  background: rgba(255, 170, 0, 0.06);
+  border-color: rgba(255, 170, 0, 0.12);
+}
+
+/* ── INR Price Label ────────────────────────────────── */
+.price-inr-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--surface-muted);
+  margin-bottom: 2px;
+}
+
+.price-inr-label i {
+  color: #ffa800;
+  font-size: 11px;
+}
+
+/* ── Card Actions ───────────────────────────────────── */
+.event-card-actions {
+  display: flex;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.event-btn-details {
+  flex: 1;
+  background: var(--surface-bg);
+  color: var(--primary) !important;
+  border: 1px solid var(--primary);
+  font-size: 13px;
+  padding: 9px 16px;
+  border-radius: 12px;
+  justify-content: center;
+}
+
+.event-btn-details:hover {
+  background: var(--primary);
+  color: #000 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 225, 255, 0.25);
+}
+
+.event-btn-buy {
+  flex: 1;
+  background: linear-gradient(135deg, #ff9500, #ff6b00);
+  color: #fff;
+  font-size: 13px;
+  padding: 9px 16px;
+  border-radius: 12px;
+  justify-content: center;
+  border: none;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.event-btn-buy:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 149, 0, 0.35);
+  filter: brightness(1.1);
+}
+
+.event-btn-register {
+  flex: 1;
+  background: linear-gradient(135deg, #28c878, #10b981);
+  color: #fff;
+  font-size: 13px;
+  padding: 9px 16px;
+  border-radius: 12px;
+  justify-content: center;
+  border: none;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.event-btn-register:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(40, 200, 120, 0.35);
+  filter: brightness(1.1);
+}
+
+/* ── Empty State ────────────────────────────────────── */
+.events-empty {
+  text-align: center;
+  padding: 80px 24px;
+  color: var(--surface-muted);
+}
+
+.events-empty i {
+  font-size: 56px;
+  opacity: 0.3;
+  margin-bottom: 18px;
+}
+
+.events-empty h3 {
+  font-size: 20px;
+  color: var(--surface-heading);
+  margin-bottom: 8px;
+}
+
+.events-empty p {
+  font-size: 14px;
+}
+
+/* ── Loading ────────────────────────────────────────── */
+.events-loading {
+  text-align: center;
+  padding: 100px 24px;
+  color: var(--surface-muted);
+}
+
+.events-loading i {
+  color: var(--primary);
+  margin-bottom: 16px;
+}
+
+.events-loading p {
+  font-size: 15px;
+  margin-top: 12px;
+}
+
+/* ── Responsive ─────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .events-grid {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .events-header {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+    padding: 24px 20px;
+  }
+
+  .events-header-stats {
+    justify-content: center;
+  }
+
+  .events-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .events-filters {
+    justify-content: center;
+  }
+
+  .event-card-actions {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .events-header-text h1 {
+    font-size: 22px;
+  }
+
+  .event-card-body {
+    padding: 16px 18px 18px;
+  }
+
+  .event-card-price-section {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}

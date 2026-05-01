@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watch Video — AiMSA Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ── NAVBAR ── -->
+    <nav class="navbar">
+        <div class="nav-logo">
+            <img src="Capture.PNG" alt="AiMSA Logo">
+            <span>AiMSA<br>Video Platform</span>
+        </div>
+        <form class="nav-search" id="nav-search-form">
+            <input type="search" id="nav-search-input" placeholder="Search videos…">
+            <button type="submit"><i class="fa fa-search"></i> Search</button>
+        </form>
+        <div class="nav-right">
+            <a href="videos.html" class="nav-icon"><i class="fa-solid fa-film"></i></a>
+            <a href="#" class="nav-icon"><i class="fa-solid fa-bell"></i></a>
+            <div id="nav-auth"><a href="sign_in.html" class="nav-btn"><i class="fa-solid fa-right-to-bracket"></i> Sign
+                    In</a></div>
+        </div>
+    </nav>
+
+    <!-- ── SIDEBAR ── -->
+    <div class="sidebar">
+        <nav>
+            <ul>
+                <li><a href="index.html"><i class="fa fa-house"></i> Home</a></li>
+                <li><a href="videos.html" class="active"><i class="fa-solid fa-film"></i> Videos</a></li>
+                <li><a href="blog.html"><i class="fa fa-blog"></i> About AiMSA</a></li>
+                <li><a href="contact.html"><i class="fa fa-envelope"></i> Contact Us</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- ── MAIN CONTENT ── -->
+    <div class="page-content">
+        <!-- Back link -->
+        <a href="videos.html"
+            style="display:inline-flex; align-items:center; gap:6px; font-size:14px; color:var(--blue); font-weight:600; margin-bottom:20px;">
+            <i class="fa-solid fa-arrow-left"></i> Back to Videos
+        </a>
+
+        <!-- Loading -->
+        <div id="player-loading" class="spinner"></div>
+
+        <!-- Player Layout -->
+        <div id="player-content" class="player-layout" style="display:none;">
+
+            <!-- Left: player + info -->
+            <div>
+                <div class="player-main">
+                    <video id="main-video" controls preload="metadata" style="background:#000;">
+                        Your browser does not support HTML5 video.
+                    </video>
+                </div>
+
+                <div class="player-info">
+                    <div class="player-meta">
+                        <span class="badge" id="vid-category"></span>
+                        <span><i class="fa-solid fa-user"></i> <span id="vid-uploader"></span></span>
+                        <span><i class="fa-solid fa-calendar"></i> <span id="vid-date"></span></span>
+                        <span><i class="fa-solid fa-eye"></i> <span id="vid-views"></span> views</span>
+                    </div>
+                    <h2 id="vid-title"></h2>
+                    <p id="vid-desc" style="white-space:pre-wrap;"></p>
+                </div>
+            </div>
+
+            <!-- Right: related videos -->
+            <div class="related-panel">
+                <h3><i class="fa-solid fa-list"></i> Related Videos</h3>
+                <div id="related-list"></div>
+            </div>
+
+        </div>
+
+        <!-- ── FEEDBACK SECTION ── -->
+        <div id="feedback-section" style="display:none; margin-top:32px; max-width:800px;">
+            <div style="background:#fff; border-radius:14px; padding:28px; box-shadow:var(--card-shadow);">
+                <h3
+                    style="font-size:18px; font-weight:700; color:#111; margin-bottom:20px; display:flex; align-items:center; gap:8px;">
+                    <i class="fa-solid fa-comments" style="color:var(--blue);"></i> Student Feedback
+                    <span id="feedback-count" style="font-size:13px; font-weight:400; color:#888;"></span>
+                </h3>
+
+                <!-- Submit form (shown to everyone) -->
+                <div id="feedback-form-wrap"
+                    style="background:#f4f7fb; border-radius:10px; padding:18px; margin-bottom:24px;">
+                    <div style="font-size:13px; font-weight:600; color:#444; margin-bottom:10px;">Rate this video:</div>
+                    <div id="star-row"
+                        style="display:flex; gap:6px; margin-bottom:14px; font-size:26px; cursor:pointer;">
+                        <span class="star" data-v="1">☆</span>
+                        <span class="star" data-v="2">☆</span>
+                        <span class="star" data-v="3">☆</span>
+                        <span class="star" data-v="4">☆</span>
+                        <span class="star" data-v="5">☆</span>
+                    </div>
+
+                    <div id="guest-name-wrap" style="margin-bottom:12px; display:none;">
+                        <input type="text" id="feedback-name" placeholder="Your Name (Optional)"
+                            style="width:100%; max-width:300px; padding:8px 12px; border:2px solid #e0e6f0; border-radius:6px; font-size:14px; outline:none; font-family:inherit;">
+                    </div>
+
+                    <textarea id="feedback-comment" placeholder="Share your thoughts on this video…"
+                        style="width:100%; padding:10px 14px; border:2px solid #e0e6f0; border-radius:8px; font-size:14px; min-height:90px; resize:vertical; outline:none; font-family:inherit;"></textarea>
+                    <button id="feedback-submit" class="btn btn-primary" style="margin-top:10px;">
+                        <i class="fa-solid fa-paper-plane"></i> Submit Feedback
+                    </button>
+                </div>
+
+                <!-- Feedback list -->
+                <div id="feedback-list">
+                    <div class="spinner" style="padding:30px;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Error state -->
+        <div id="player-error" class="empty-state" style="display:none;">
+            <i class="fa-solid fa-circle-xmark"></i>
+            <h3>Video Not Found</h3>
+            <p>This video may have been removed or the link is incorrect.<br>
+                <a href="videos.html" style="color:var(--blue);font-weight:600;">Browse all videos</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        let currentVideoId = null;
+        let selectedRating = 5;
+        let currentUser = null;
+
+        function formatDate(d) {
+            if (!d) return '';
+            return new Date(d).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+        }
+
+        function escHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str || '';
+            return div.innerHTML;
+        }
+
+        // ── Star rating widget ────────────────────────────
+        function setupStars() {
+            const stars = document.querySelectorAll('.star');
+            stars.forEach(s => {
+                s.addEventListener('mouseenter', () => highlightStars(parseInt(s.dataset.v)));
+                s.addEventListener('mouseleave', () => highlightStars(selectedRating));
+                s.addEventListener('click', () => {
+                    selectedRating = parseInt(s.dataset.v);
+                    highlightStars(selectedRating);
+                });
+            });
+            highlightStars(5);
+        }
+
+        function highlightStars(n) {
+            document.querySelectorAll('.star').forEach((s, i) => {
+                s.textContent = i < n ? '★' : '☆';
+                s.style.color = i < n ? '#f59e0b' : '#ccc';
+            });
+        }
+
+        // ── Load feedback ─────────────────────────────────
+        async function loadFeedback(videoId) {
+            const list = document.getElementById('feedback-list');
+            try {
+                const res = await fetch(`/api/feedback/${videoId}`);
+                const items = await res.json();
+
+                const count = document.getElementById('feedback-count');
+                count.textContent = items.length ? `(${items.length})` : '(none yet)';
+
+                if (items.length === 0) {
+                    list.innerHTML = `<div class="empty-state" style="padding:30px 0;">
+                        <i class="fa-regular fa-comment" style="font-size:36px;color:#dde3ef;"></i>
+                        <p style="color:#aaa; margin-top:10px;">No feedback yet. Be the first to review!</p>
+                    </div>`;
+                    return;
+                }
+
+                list.innerHTML = items.map(fb => {
+                    const stars = '★'.repeat(fb.rating) + '☆'.repeat(5 - fb.rating);
+                    const roleLabel = fb.user_role === 'club_member' ? '🎬 Club Member' : '🎓 Student';
+                    const roleColor = fb.user_role === 'club_member' ? '#60c8ff' : '#4ade80';
+                    return `
+                        <div style="padding:16px 0; border-bottom:1px solid #f0f0f0; display:flex; gap:14px; align-items:flex-start;">
+                            <div style="width:40px; height:40px; border-radius:50%; background:linear-gradient(135deg,#1fa0ff,#00c6ff); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:16px; flex-shrink:0;">
+                                ${escHtml(fb.user_name[0].toUpperCase())}
+                            </div>
+                            <div style="flex:1;">
+                                <div style="display:flex; align-items:center; gap:10px; margin-bottom:4px;">
+                                    <strong style="font-size:14px; color:#111;">${escHtml(fb.user_name)}</strong>
+                                    <span style="font-size:11px; font-weight:600; color:${roleColor};">${roleLabel}</span>
+                                    <span style="font-size:12px; color:#f59e0b;">${stars}</span>
+                                    <span style="font-size:12px; color:#aaa; margin-left:auto;">${formatDate(fb.created_at)}</span>
+                                </div>
+                                <p style="font-size:14px; color:#555; line-height:1.6; margin:0;">${escHtml(fb.comment)}</p>
+                            </div>
+                        </div>`;
+                }).join('');
+            } catch (e) {
+                list.innerHTML = '<p style="color:#aaa; text-align:center; padding:20px;">Could not load feedback.</p>';
+            }
+        }
+
+        // ── Submit feedback ───────────────────────────────
+        document.addEventListener('DOMContentLoaded', async () => {
+            setupStars();
+            currentUser = await checkAuth();
+
+            // Show guest name input if not logged in
+            if (!currentUser) {
+                document.getElementById('guest-name-wrap').style.display = 'block';
+            }
+
+            document.getElementById('feedback-submit')?.addEventListener('click', async () => {
+                const comment = document.getElementById('feedback-comment').value.trim();
+                const name = document.getElementById('feedback-name')?.value.trim() || '';
+                if (!comment) { showToast('Please write a comment', 'error'); return; }
+                if (!currentVideoId) return;
+
+                const btn = document.getElementById('feedback-submit');
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Submitting…';
+
+                try {
+                    const res = await fetch(`/api/feedback/${currentVideoId}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        credentials: 'include',
+                        body: JSON.stringify({ comment, rating: selectedRating, name })
+                    });
+                    const data = await res.json();
+                    if (res.ok) {
+                        showToast('Feedback submitted! Thank you 🎉', 'success');
+                        document.getElementById('feedback-comment').value = '';
+                        selectedRating = 5;
+                        highlightStars(5);
+                        loadFeedback(currentVideoId);
+                    } else {
+                        showToast(data.error || 'Failed to submit', 'error');
+                    }
+                } catch (_) {
+                    showToast('Cannot connect to server', 'error');
+                } finally {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Submit Feedback';
+                }
+            });
+        });
+
+        // ── Load player ───────────────────────────────────
+        async function loadPlayer() {
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get('id');
+            if (!id) { showError(); return; }
+            currentVideoId = id;
+
+            try {
+                const res = await fetch(`/api/videos/${id}`);
+                if (!res.ok) { showError(); return; }
+                const { video, related } = await res.json();
+
+                document.getElementById('main-video').src = video.video_path;
+                document.getElementById('vid-title').textContent = video.title;
+                document.getElementById('vid-desc').textContent = video.description || 'No description provided.';
+                document.getElementById('vid-category').textContent = video.category;
+                document.getElementById('vid-uploader').textContent = video.uploader_name || 'AiMSA';
+                document.getElementById('vid-date').textContent = formatDate(video.created_at);
+                document.getElementById('vid-views').textContent = video.views;
+                document.title = video.title + ' — AiMSA Platform';
+
+                const relList = document.getElementById('related-list');
+                if (related.length === 0) {
+                    relList.innerHTML = '<p style="color:#aaa;font-size:13px;text-align:center;">No related videos</p>';
+                } else {
+                    relList.innerHTML = related.map(r => `
+                        <div class="related-item" onclick="window.location.href='player.html?id=${r.id}'">
+                            <div class="related-thumb">
+                                ${r.thumbnail ? `<img src="${r.thumbnail}" alt="${escHtml(r.title)}" onerror="this.parentElement.innerHTML='<i class=\\'fa-solid fa-play\\'></i>'">` : '<i class="fa-solid fa-play"></i>'}
+                            </div>
+                            <div class="related-info">
+                                <h4>${escHtml(r.title)}</h4>
+                                <span>${escHtml(r.uploader_name || 'AiMSA')} · ${formatDate(r.created_at)}</span>
+                            </div>
+                        </div>`).join('');
+                }
+
+                document.getElementById('player-loading').style.display = 'none';
+                document.getElementById('player-content').style.display = 'grid';
+                document.getElementById('feedback-section').style.display = 'block';
+                loadFeedback(id);
+            } catch (e) {
+                showError();
+            }
+        }
+
+        function showError() {
+            document.getElementById('player-loading').style.display = 'none';
+            document.getElementById('player-error').style.display = 'block';
+        }
+
+        document.addEventListener('DOMContentLoaded', loadPlayer);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,387 @@
+/* =====================================================
+   Event Registration Modal — Premium Styles
+   ===================================================== */
+
+.reg-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: overlayFadeIn 0.2s ease;
+}
+
+@keyframes overlayFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.reg-modal {
+  background: var(--surface-bg);
+  border: 1px solid var(--surface-border);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-radius: 24px;
+  width: 100%;
+  max-width: 520px;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255,255,255,0.05);
+  animation: modalSlideUp 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  overflow: hidden;
+}
+
+@keyframes modalSlideUp {
+  from { opacity: 0; transform: translateY(30px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── Header ─────────────────────────────────────────── */
+.reg-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 28px 28px 20px;
+  border-bottom: 1px solid var(--surface-border);
+  gap: 16px;
+}
+
+.reg-modal-header-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  flex: 1;
+}
+
+.reg-modal-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.reg-modal-icon--free {
+  background: linear-gradient(135deg, rgba(40, 200, 120, 0.2), rgba(16, 185, 129, 0.1));
+  color: #28c878;
+  border: 1px solid rgba(40, 200, 120, 0.3);
+}
+
+.reg-modal-icon--paid {
+  background: linear-gradient(135deg, rgba(255, 170, 0, 0.2), rgba(255, 100, 0, 0.1));
+  color: #ffa800;
+  border: 1px solid rgba(255, 170, 0, 0.3);
+}
+
+.reg-modal-header h2 {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--surface-heading);
+  margin-bottom: 4px;
+}
+
+.reg-modal-event-title {
+  font-size: 13px;
+  color: var(--surface-muted);
+  line-height: 1.4;
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reg-modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--surface-border);
+  background: transparent;
+  color: var(--surface-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+
+.reg-modal-close:hover {
+  background: rgba(255, 85, 85, 0.1);
+  color: #ff5555;
+  border-color: rgba(255, 85, 85, 0.3);
+}
+
+/* ── Form ────────────────────────────────────────────── */
+.reg-modal-form {
+  padding: 24px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.reg-modal-price-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  background: linear-gradient(135deg, rgba(255, 170, 0, 0.1), rgba(255, 100, 0, 0.05));
+  border: 1px solid rgba(255, 170, 0, 0.25);
+  border-radius: 14px;
+  color: #ffa800;
+  font-size: 20px;
+}
+
+.reg-modal-price-banner > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.reg-price-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--surface-muted);
+}
+
+.reg-price-amount {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 800;
+  color: #ffa800;
+}
+
+/* ── Fields ──────────────────────────────────────────── */
+.reg-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reg-field label {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--surface-text);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.reg-field label i {
+  color: var(--primary);
+  font-size: 13px;
+}
+
+.reg-required {
+  color: #ff5555;
+  font-size: 14px;
+}
+
+.reg-optional {
+  color: var(--surface-muted);
+  font-size: 11px;
+  font-weight: 500;
+  margin-left: 2px;
+}
+
+.reg-field input,
+.reg-field textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid var(--surface-border);
+  border-radius: 12px;
+  font-size: 14px;
+  font-family: var(--font-body);
+  background: var(--bg-input);
+  color: var(--text-primary);
+  outline: none;
+  transition: var(--transition);
+  resize: vertical;
+}
+
+.reg-field input:focus,
+.reg-field textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(0, 225, 255, 0.12);
+  background: var(--bg-input-focus);
+}
+
+.reg-field--error input,
+.reg-field--error textarea {
+  border-color: #ff5555;
+  box-shadow: 0 0 0 3px rgba(255, 85, 85, 0.12);
+}
+
+.reg-error-msg {
+  font-size: 12px;
+  color: #ff5555;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.reg-submit-error {
+  padding: 12px 16px;
+  background: rgba(255, 85, 85, 0.1);
+  border: 1px solid rgba(255, 85, 85, 0.25);
+  border-radius: 12px;
+  color: #ff5555;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── Actions ─────────────────────────────────────────── */
+.reg-modal-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.reg-btn-cancel {
+  flex: 1;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--surface-border);
+  background: transparent;
+  color: var(--surface-muted);
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.reg-btn-cancel:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--surface-heading);
+}
+
+.reg-modal-submit {
+  flex: 2;
+  padding: 12px 24px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #28c878, #10b981);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: var(--transition);
+}
+
+.reg-modal-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(40, 200, 120, 0.35);
+  filter: brightness(1.1);
+}
+
+.reg-modal-submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.reg-modal-submit--paid {
+  background: linear-gradient(135deg, #ff9500, #ff6b00);
+}
+
+.reg-modal-submit--paid:hover:not(:disabled) {
+  box-shadow: 0 8px 24px rgba(255, 149, 0, 0.35);
+}
+
+/* ── Success State ───────────────────────────────────── */
+.reg-modal-success {
+  padding: 40px 28px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.reg-success-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(40, 200, 120, 0.15), rgba(16, 185, 129, 0.1));
+  border: 2px solid rgba(40, 200, 120, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  color: #28c878;
+  animation: successPop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes successPop {
+  from { transform: scale(0.5); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+.reg-modal-success h3 {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--surface-heading);
+}
+
+.reg-modal-success p {
+  font-size: 14px;
+  color: var(--surface-muted);
+  max-width: 340px;
+  line-height: 1.6;
+}
+
+.reg-success-price {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  background: rgba(255, 170, 0, 0.08);
+  border: 1px solid rgba(255, 170, 0, 0.2);
+  border-radius: 12px;
+  color: #ffa800;
+  font-size: 13px;
+}
+
+.reg-modal-success .reg-modal-submit {
+  flex: none;
+  width: 100%;
+  max-width: 200px;
+  margin-top: 8px;
+}
+
+/* ── Responsive ──────────────────────────────────────── */
+@media (max-width: 480px) {
+  .reg-modal-header {
+    padding: 20px 20px 16px;
+  }
+
+  .reg-modal-form {
+    padding: 18px 20px 22px;
+  }
+
+  .reg-modal-actions {
+    flex-direction: column;
+  }
+
+  .reg-modal-header h2 {
+    font-size: 17px;
+  }
+}

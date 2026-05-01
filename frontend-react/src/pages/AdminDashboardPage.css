@@ -1,0 +1,717 @@
+.admin-dashboard {
+  padding: 30px 40px 50px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ── Tab Navigation ─────────────────────────────────── */
+.admin-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 28px;
+  padding: 4px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  width: fit-content;
+}
+
+.admin-tab {
+  padding: 10px 24px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.5);
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-tab:hover {
+  color: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.admin-tab--active {
+  background: linear-gradient(135deg, var(--blue, #1fa0ff), var(--accent, #643cff));
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(31, 160, 255, 0.25);
+}
+
+/* Notification badge on tab */
+.admin-tab-badge {
+  background: #ff5555;
+  color: #fff;
+  border-radius: 20px;
+  padding: 1px 7px;
+  font-size: 11px;
+  font-weight: 700;
+  min-width: 20px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* Search input inside admin header */
+.admin-search-input {
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 13px;
+  font-family: var(--font-body);
+  outline: none;
+  width: 240px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.admin-search-input::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.admin-search-input:focus {
+  border-color: var(--blue, #1fa0ff);
+  box-shadow: 0 0 0 2px rgba(31, 160, 255, 0.12);
+}
+
+/* ── Stats Strip ────────────────────────────────────── */
+.admin-stats {
+  display: flex;
+  gap: 18px;
+  margin-bottom: 32px;
+}
+
+.admin-stat-card {
+  flex: 1;
+  background: linear-gradient(135deg, rgba(31, 160, 255, 0.12), rgba(100, 60, 255, 0.08));
+  border: 1px solid rgba(31, 160, 255, 0.18);
+  border-radius: 16px;
+  padding: 22px 24px;
+  backdrop-filter: blur(14px);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(31, 160, 255, 0.12);
+}
+
+.admin-stat-card .stat-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 6px;
+}
+
+.admin-stat-card .stat-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.admin-stat-card .stat-icon {
+  float: right;
+  font-size: 28px;
+  opacity: 0.3;
+  margin-top: -4px;
+}
+
+/* ── Add Member Form ────────────────────────────────── */
+.admin-add-form {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  padding: 28px 30px;
+  margin-bottom: 32px;
+  backdrop-filter: blur(12px);
+}
+
+.admin-add-form h3 {
+  font-size: 17px;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 20px;
+}
+
+.admin-add-form h3 i {
+  color: var(--blue, #1fa0ff);
+  margin-right: 8px;
+}
+
+.admin-form-row {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.admin-form-row .form-group {
+  flex: 1;
+  min-width: 180px;
+}
+
+.admin-form-row .form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+}
+
+.admin-form-row .form-group input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+
+.admin-form-row .form-group input::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.admin-form-row .form-group input:focus {
+  outline: none;
+  border-color: var(--blue, #1fa0ff);
+  box-shadow: 0 0 0 2px rgba(31, 160, 255, 0.15);
+}
+
+.admin-add-btn {
+  padding: 10px 22px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #1fa0ff, #643cff);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.2s;
+  white-space: nowrap;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.admin-add-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(31, 160, 255, 0.3);
+}
+
+.admin-add-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ── Events Header ──────────────────────────────────── */
+.admin-events-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding: 0 4px;
+}
+
+.admin-events-header h3 {
+  font-size: 17px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.admin-events-header h3 i {
+  color: var(--blue, #1fa0ff);
+  margin-right: 8px;
+}
+
+/* ── Error message ──────────────────────────────────── */
+.admin-error {
+  background: rgba(224, 62, 62, 0.15);
+  color: #ff6b6b;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  margin-top: 14px;
+}
+
+.admin-success {
+  background: rgba(40, 200, 120, 0.12);
+  color: #4cdf8b;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  margin-top: 14px;
+}
+
+/* ── Members/Events Table ──────────────────────────── */
+.admin-table-wrap {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+}
+
+.admin-table-wrap h3 {
+  font-size: 17px;
+  font-weight: 600;
+  color: #fff;
+  padding: 22px 26px 14px;
+}
+
+.admin-table-wrap h3 i {
+  color: var(--blue, #1fa0ff);
+  margin-right: 8px;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin-table thead th {
+  text-align: left;
+  padding: 12px 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: rgba(255, 255, 255, 0.4);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.admin-table tbody tr {
+  transition: background 0.15s;
+}
+
+.admin-table tbody tr:hover {
+  background: rgba(31, 160, 255, 0.06);
+}
+
+.admin-table tbody td {
+  padding: 14px 20px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.85);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  vertical-align: middle;
+}
+
+.admin-table .member-email {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 12px;
+}
+
+/* Status badge */
+.status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.status-badge.active {
+  background: rgba(40, 200, 120, 0.15);
+  color: #4cdf8b;
+  border: 1px solid rgba(40, 200, 120, 0.25);
+}
+
+.status-badge.deactivated {
+  background: rgba(224, 62, 62, 0.12);
+  color: #ff6b6b;
+  border: 1px solid rgba(224, 62, 62, 0.2);
+}
+
+/* Event type badge */
+.event-type-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.event-type--paid {
+  background: rgba(255, 170, 0, 0.15);
+  color: #ffaa00;
+  border: 1px solid rgba(255, 170, 0, 0.25);
+}
+
+.event-type--free {
+  background: rgba(40, 200, 120, 0.12);
+  color: #4cdf8b;
+  border: 1px solid rgba(40, 200, 120, 0.2);
+}
+
+/* Blog category badge */
+.blog-cat-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  background: rgba(100, 60, 255, 0.12);
+  color: #a78bfa;
+  border: 1px solid rgba(100, 60, 255, 0.2);
+}
+
+/* Event title cell with mini thumbnail */
+.event-title-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.event-thumb-mini {
+  width: 40px;
+  height: 28px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* Action buttons */
+.admin-table .action-btns {
+  display: flex;
+  gap: 8px;
+}
+
+.admin-table .action-btn {
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: none;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s, box-shadow 0.15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.admin-table .action-btn:hover {
+  transform: translateY(-1px);
+}
+
+.admin-table .action-btn.toggle-active {
+  background: rgba(224, 62, 62, 0.15);
+  color: #ff6b6b;
+  border: 1px solid rgba(224, 62, 62, 0.25);
+}
+
+.admin-table .action-btn.toggle-deactivated {
+  background: rgba(40, 200, 120, 0.12);
+  color: #4cdf8b;
+  border: 1px solid rgba(40, 200, 120, 0.2);
+}
+
+.admin-table .action-btn.edit-btn {
+  background: rgba(31, 160, 255, 0.12);
+  color: #4facfe;
+  border: 1px solid rgba(31, 160, 255, 0.2);
+}
+
+.admin-table .action-btn.edit-btn:hover {
+  background: rgba(31, 160, 255, 0.2);
+  box-shadow: 0 2px 10px rgba(31, 160, 255, 0.15);
+}
+
+.admin-table .action-btn.delete-btn {
+  background: rgba(224, 62, 62, 0.08);
+  color: #ff6b6b;
+  border: 1px solid rgba(224, 62, 62, 0.15);
+}
+
+.admin-table .action-btn.delete-btn:hover {
+  background: rgba(224, 62, 62, 0.2);
+  box-shadow: 0 2px 10px rgba(224, 62, 62, 0.15);
+}
+
+.admin-empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 14px;
+}
+
+.admin-empty i {
+  display: block;
+  font-size: 38px;
+  margin-bottom: 12px;
+  opacity: 0.3;
+}
+
+/* ── Access Denied ──────────────────────────────────── */
+.admin-denied {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 50vh;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.admin-denied i {
+  font-size: 56px;
+  color: #ff6b6b;
+  margin-bottom: 18px;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+.admin-denied h2 {
+  font-size: 22px;
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.admin-denied p {
+  font-size: 14px;
+  max-width: 400px;
+}
+
+/* ── Responsive ─────────────────────────────────────── */
+@media (max-width: 768px) {
+  .admin-dashboard {
+    padding: 20px 16px 40px;
+  }
+
+  .admin-stats {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .admin-form-row {
+    flex-direction: column;
+  }
+
+  .admin-table {
+    font-size: 13px;
+  }
+
+  .admin-table thead th,
+  .admin-table tbody td {
+    padding: 10px 12px;
+  }
+
+  .admin-tabs {
+    width: 100%;
+  }
+
+  .admin-tab {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .admin-events-header {
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .admin-settings-card {
+    padding: 24px 20px;
+  }
+}
+
+/* =====================================================
+   Settings Tab — President Account
+   ===================================================== */
+.admin-settings-section {
+  max-width: 600px;
+}
+
+.admin-settings-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 34px 36px;
+  backdrop-filter: blur(12px);
+}
+
+/* ── Header ─────────────────────────────────────────── */
+.admin-settings-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 30px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.settings-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 170, 0, 0.1));
+  border: 1px solid rgba(255, 215, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  color: #ffd700;
+  flex-shrink: 0;
+}
+
+.admin-settings-header h3 {
+  font-size: 19px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.admin-settings-header p {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* ── Form ───────────────────────────────────────────── */
+.admin-settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.settings-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.settings-form-group label {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.6);
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.settings-form-group label i {
+  color: var(--blue, #1fa0ff);
+  font-size: 13px;
+}
+
+.optional-label {
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 11px;
+}
+
+.settings-form-group input {
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 14px;
+  font-family: var(--font-body);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+
+.settings-form-group input::placeholder {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.settings-form-group input:focus {
+  border-color: var(--blue, #1fa0ff);
+  box-shadow: 0 0 0 3px rgba(31, 160, 255, 0.12);
+}
+
+/* ── Password Toggle ────────────────────────────────── */
+.settings-pwd-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.settings-pwd-wrap input {
+  padding-right: 46px;
+}
+
+.pwd-toggle {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s, background 0.2s;
+}
+
+.pwd-toggle:hover {
+  color: var(--blue, #1fa0ff);
+  background: rgba(31, 160, 255, 0.08);
+}
+
+/* ── Divider ────────────────────────────────────────── */
+.settings-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 6px 0;
+}
+
+.settings-divider::before,
+.settings-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.settings-divider span {
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* ── Save Button ────────────────────────────────────── */
+.settings-save-btn {
+  margin-top: 6px;
+  width: 100%;
+  height: 46px;
+  font-size: 15px !important;
+  border-radius: 14px !important;
+  justify-content: center;
+}

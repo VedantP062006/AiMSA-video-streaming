@@ -1,0 +1,122 @@
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #67a9e3, #1fa0ff);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+#sign_in {
+  background: white;
+  padding: 35px 40px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  width: 320px;
+  text-align: center;
+}
+
+#sign_in h2 {
+  margin-bottom: 20px;
+  color: #1fa0ff;
+}
+
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  outline: none;
+  transition: 0.3s;
+  font-size: 14px;
+}
+
+input[type="email"]:focus,
+input[type="password"]:focus {
+  border-color: #1fa0ff;
+  box-shadow: 0 0 6px rgba(31,160,255,0.4);
+}
+
+.btn-signin {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  background: #2d2d2d;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.btn-signin:hover {
+  background: #1a1a1a;
+}
+
+.btn-signin .icon {
+  font-size: 18px;
+}
+
+input[type="button"] {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  background: #1fa0ff;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 5px;
+}
+
+input[type="button"]:hover {
+  background: #0e7bd8;
+}
+
+a {
+  text-decoration: none;
+}
+
+p {
+  font-size: 14px;
+}
+
+p a {
+  color: #1fa0ff;
+  font-weight: bold;
+}
+
+p a:hover {
+  text-decoration: underline;
+}
+
+
+.home-btn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background: white;
+  color: #1fa0ff;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  transition: 0.3s ease;
+}
+
+.home-btn:hover {
+  background: #1fa0ff;
+  color: white;
+  transform: translateY(-1px);
+}

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — AiMSA Platform</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <style>
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 28px;
+      max-width: 1000px;
+    }
+
+    .contact-info-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .contact-info-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 24px;
+      border-bottom: 2px solid #f0f4ff;
+      padding-bottom: 12px;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .info-row-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(31, 160, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--blue);
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .info-row-text .label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 3px;
+    }
+
+    .info-row-text .value {
+      font-size: 14px;
+      color: #444;
+      line-height: 1.5;
+    }
+
+    .info-row-text a {
+      color: var(--blue);
+    }
+
+    @media (max-width: 800px) {
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav class="navbar">
+    <div class="nav-logo">
+      <img src="Capture.PNG" alt="AiMSA Logo">
+      <span>AiMSA<br>Video Platform</span>
+    </div>
+    <form class="nav-search" id="nav-search-form">
+      <input type="search" id="nav-search-input" placeholder="Search videos…">
+      <button type="submit"><i class="fa fa-search"></i> Search</button>
+    </form>
+    <div class="nav-right">
+      <a href="videos.html" class="nav-icon"><i class="fa-solid fa-play-circle"></i></a>
+      <a href="#" class="nav-icon"><i class="fa-solid fa-bell"></i></a>
+      <div id="nav-auth"><a href="sign_in.html" class="nav-btn"><i class="fa-solid fa-right-to-bracket"></i> Sign In</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── SIDEBAR ── -->
+  <div class="sidebar">
+    <nav>
+      <ul>
+        <li><a href="index.html"><i class="fa fa-house"></i> Home</a></li>
+        <li><a href="videos.html"><i class="fa-solid fa-film"></i> Videos</a></li>
+        <li><a href="blog.html"><i class="fa fa-blog"></i> About AiMSA</a></li>
+        <li><a href="contact.html" class="active"><i class="fa fa-envelope"></i> Contact Us</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- ── MAIN CONTENT ── -->
+  <div class="page-content">
+    <div class="page-header">
+      <h1><i class="fa-solid fa-envelope"></i> Contact Us</h1>
+      <p>Have questions about AiMSA or the platform? We'd love to hear from you.</p>
+    </div>
+
+    <div class="contact-layout">
+      <!-- Form -->
+      <div class="form-card" style="max-width:100%;">
+        <h2><i class="fa-solid fa-paper-plane"></i> Send a Message</h2>
+        <form id="contact-form" novalidate>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+            <div class="form-group">
+              <label for="c-name">Your Name <span style="color:#e03e3e">*</span></label>
+              <input type="text" id="c-name" placeholder="Full Name" required>
+            </div>
+            <div class="form-group">
+              <label for="c-email">Email Address <span style="color:#e03e3e">*</span></label>
+              <input type="email" id="c-email" placeholder="your@email.com" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="c-subject">Subject</label>
+            <input type="text" id="c-subject" placeholder="What's this about?">
+          </div>
+          <div class="form-group">
+            <label for="c-message">Message <span style="color:#e03e3e">*</span></label>
+            <textarea id="c-message" placeholder="Write your message here…" rows="5" required></textarea>
+          </div>
+
+          <div id="contact-error"
+            style="background:#fff3cd; border:1px solid #ffc107; border-radius:8px; padding:10px 14px; font-size:13px; color:#856404; margin-bottom:12px; display:none;">
+          </div>
+          <div id="contact-success"
+            style="background:#d1fae5; border:1px solid #22c55e; border-radius:8px; padding:10px 14px; font-size:13px; color:#15803d; margin-bottom:12px; display:none;">
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="contact-btn">
+            <i class="fa-solid fa-paper-plane"></i> Send Message
+          </button>
+        </form>
+      </div>
+
+      <!-- Contact info -->
+      <div class="contact-info-card">
+        <h3><i class="fa-solid fa-address-book"></i> Department Info</h3>
+
+        <div class="info-row">
+          <div class="info-row-icon"><i class="fa-solid fa-location-dot"></i></div>
+          <div class="info-row-text">
+            <div class="label">Location</div>
+            <div class="value">
+              <a href="https://maps.app.goo.gl/dBzQkxoWXWskk1ft9" target="_blank">
+                PCCOE, Sector 26, Pradhikaran, Nigdi,<br>Pune — 411 044, Maharashtra, India
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-row-icon"><i class="fa-solid fa-phone"></i></div>
+          <div class="info-row-text">
+            <div class="label">Phone</div>
+            <div class="value">020-27653168-2153</div>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-row-icon"><i class="fa-solid fa-envelope"></i></div>
+          <div class="info-row-text">
+            <div class="label">Email</div>
+            <div class="value"><a href="mailto:head.cse@pccoepune.org">head.cse@pccoepune.org</a></div>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-row-icon"><i class="fa-solid fa-brain"></i></div>
+          <div class="info-row-text">
+            <div class="label">Department</div>
+            <div class="value">CSE (Artificial Intelligence &amp; Machine Learning)</div>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-row-icon"><i class="fa-solid fa-clock"></i></div>
+          <div class="info-row-text">
+            <div class="label">Office Hours</div>
+            <div class="value">Mon – Fri: 9:00 AM – 5:00 PM</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    document.getElementById('contact-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('contact-error');
+      const succEl = document.getElementById('contact-success');
+      const btn = document.getElementById('contact-btn');
+      errEl.style.display = 'none';
+      succEl.style.display = 'none';
+
+      const name = document.getElementById('c-name').value.trim();
+      const email = document.getElementById('c-email').value.trim();
+      const subject = document.getElementById('c-subject').value.trim();
+      const message = document.getElementById('c-message').value.trim();
+
+      // Validation
+      if (!name) { errEl.textContent = 'Please enter your name.'; errEl.style.display = 'block'; return; }
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        errEl.textContent = 'Please enter a valid email address.'; errEl.style.display = 'block'; return;
+      }
+      if (!message) { errEl.textContent = 'Please write a message.'; errEl.style.display = 'block'; return; }
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending…';
+
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, subject, message })
+        });
+        const data = await res.json();
+
+        if (res.ok) {
+          succEl.innerHTML = '<i class="fa-solid fa-check-circle"></i> ' + data.message;
+          succEl.style.display = 'block';
+          document.getElementById('contact-form').reset();
+          showToast('Message sent successfully!', 'success');
+        } else {
+          errEl.textContent = data.error || 'Failed to send message.';
+          errEl.style.display = 'block';
+        }
+      } catch (_) {
+        errEl.textContent = 'Cannot connect to server.';
+        errEl.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send Message';
+      }
+    });
+  </script>
+</body>
+
+</html>

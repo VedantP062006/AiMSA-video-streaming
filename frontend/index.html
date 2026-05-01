@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AiMSA Video Streaming Platform — Home</title>
+  <meta name="description" content="AiMSA Video Streaming Platform for the CSE (AI & ML) Department of PCCOE Pune.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <style>
+    /* ── HERO BACKGROUND ─────────────────────────────────────── */
+    .hero-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(135deg, #020818 0%, #040f2a 40%, #011830 70%, #010d20 100%);
+      overflow: hidden;
+    }
+
+    /* Animated grid */
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(31, 160, 255, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(31, 160, 255, 0.07) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: grid-move 20s linear infinite;
+    }
+
+    @keyframes grid-move {
+      0% {
+        transform: translateY(0);
+      }
+
+      100% {
+        transform: translateY(60px);
+      }
+    }
+
+    /* Glowing orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.35;
+      animation: float-orb 8s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 600px;
+      height: 600px;
+      background: #1fa0ff;
+      top: -150px;
+      right: -150px;
+      animation-delay: 0s;
+    }
+
+    .orb-2 {
+      width: 400px;
+      height: 400px;
+      background: #0044aa;
+      bottom: -100px;
+      left: 10%;
+      animation-delay: -3s;
+    }
+
+    .orb-3 {
+      width: 300px;
+      height: 300px;
+      background: #00c6ff;
+      top: 40%;
+      left: 60%;
+      animation-delay: -6s;
+    }
+
+    @keyframes float-orb {
+      0% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      100% {
+        transform: translate(30px, -40px) scale(1.1);
+      }
+    }
+
+    /* ── HOMEPAGE LAYOUT ──────────────────────────────────────── */
+    body {
+      background: transparent;
+    }
+
+    .home-page {
+      margin-left: var(--sidebar-w);
+      min-height: calc(100vh - var(--navbar-h));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      padding: 40px 32px;
+      text-align: center;
+    }
+
+    /* ── HERO SECTION ─────────────────────────────────────────── */
+    .hero-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 56px;
+    }
+
+    .hero-title {
+      font-size: clamp(36px, 5vw, 58px);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      text-shadow: 0 2px 30px rgba(31, 160, 255, 0.3);
+    }
+
+    .hero-title .hl {
+      background: linear-gradient(90deg, #1fa0ff, #00d4ff, #1fa0ff);
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 3s linear infinite;
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      100% {
+        background-position: 200% 50%;
+      }
+    }
+
+    .hero-sub {
+      font-size: 17px;
+      color: rgba(255, 255, 255, 0.6);
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 6px;
+    }
+
+    .hero-chips {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 4px;
+    }
+
+    .chip {
+      background: rgba(31, 160, 255, 0.12);
+      border: 1px solid rgba(31, 160, 255, 0.3);
+      color: #7dd3ff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .btn-glow {
+      background: linear-gradient(135deg, #1fa0ff, #0077cc);
+      color: #fff;
+      box-shadow: 0 0 28px rgba(31, 160, 255, 0.45), 0 4px 16px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .btn-glow:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 44px rgba(31, 160, 255, 0.65), 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(12px);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      transition: all 0.3s ease;
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.14);
+      transform: translateY(-3px);
+    }
+
+    /* ── UPLOAD RING (center piece) ───────────────────────────── */
+    .upload-center {
+      position: relative;
+      margin-bottom: 52px;
+    }
+
+    .upload-ring-outer {
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #1fa0ff, #00c6ff, #0044cc, #1fa0ff);
+      padding: 4px;
+      animation: spin-ring 8s linear infinite;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .upload-ring-outer:hover {
+      transform: scale(1.08);
+    }
+
+    @keyframes spin-ring {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    .upload-ring-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #020d1f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .upload-ring-inner img {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 12px rgba(31, 160, 255, 0.8));
+      animation: pulse-img 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulse-img {
+      0% {
+        filter: drop-shadow(0 0 8px rgba(31, 160, 255, 0.5));
+        transform: scale(1);
+      }
+
+      100% {
+        filter: drop-shadow(0 0 22px rgba(31, 160, 255, 1));
+        transform: scale(1.07);
+      }
+    }
+
+    .upload-ring-inner span {
+      color: #1fa0ff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    /* Orbit dots */
+    .orbit {
+      position: absolute;
+      inset: -20px;
+      border-radius: 50%;
+      animation: orbit-spin 12s linear infinite;
+    }
+
+    .orbit::before,
+    .orbit::after {
+      content: '';
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #1fa0ff;
+      box-shadow: 0 0 12px rgba(31, 160, 255, 0.9);
+    }
+
+    .orbit::before {
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .orbit::after {
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #00c6ff;
+    }
+
+    .orbit-2 {
+      position: absolute;
+      inset: -40px;
+      border-radius: 50%;
+      animation: orbit-spin 20s linear infinite reverse;
+      opacity: 0.5;
+    }
+
+    .orbit-2::before {
+      content: '';
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4facfe;
+      top: 50%;
+      right: 0;
+      transform: translateY(-50%);
+      box-shadow: 0 0 8px rgba(79, 172, 254, 0.9);
+    }
+
+    @keyframes orbit-spin {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    .upload-hint-text {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 13px;
+      margin-top: 16px;
+    }
+
+    /* ── STATS ROW ────────────────────────────────────────────── */
+    .stats-row {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 56px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      padding: 24px 32px;
+      text-align: center;
+      min-width: 140px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(31, 160, 255, 0.08), transparent);
+      opacity: 0;
+      transition: 0.3s;
+    }
+
+    .stat-card:hover {
+      border-color: rgba(31, 160, 255, 0.4);
+      transform: translateY(-6px);
+    }
+
+    .stat-card:hover::before {
+      opacity: 1;
+    }
+
+    .stat-card i {
+      font-size: 26px;
+      color: #1fa0ff;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .stat-num {
+      font-size: 30px;
+      font-weight: 900;
+      color: #fff;
+      counter-reset: num var(--n);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.45);
+      margin-top: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── FEATURES SECTION ─────────────────────────────────────── */
+    .features-section {
+      width: 100%;
+      max-width: 860px;
+      margin-bottom: 40px;
+    }
+
+    .features-section h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .features-section h2 i {
+      color: #1fa0ff;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .feature-card {
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 22px 18px;
+      text-align: center;
+      transition: 0.3s ease;
+    }
+
+    .feature-card:hover {
+      border-color: rgba(31, 160, 255, 0.35);
+      background: rgba(31, 160, 255, 0.07);
+      transform: translateY(-4px);
+    }
+
+    .feature-card i {
+      font-size: 28px;
+      color: #1fa0ff;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .feature-card h4 {
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .feature-card p {
+      color: rgba(255, 255, 255, 0.45);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    /* ── ROLE BADGE in navbar ─────────────────────────────────── */
+    .role-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .role-badge.club-member {
+      background: rgba(31, 160, 255, 0.2);
+      color: #60c8ff;
+      border: 1px solid rgba(31, 160, 255, 0.3);
+    }
+
+    /* ── PARTICLES ────────────────────────────────────────────── */
+    #particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(31, 160, 255, 0.6);
+      animation: particle-float linear infinite;
+    }
+
+    @keyframes particle-float {
+      0% {
+        transform: translateY(100vh) scale(0);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 1;
+      }
+
+      90% {
+        opacity: 0.6;
+      }
+
+      100% {
+        transform: translateY(-200px) scale(1);
+        opacity: 0;
+      }
+    }
+
+    /* Dark nav override for home page */
+    .navbar {
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    /* Dark sidebar override */
+    .sidebar {
+      background: linear-gradient(180deg, rgba(0, 26, 60, 0.92), rgba(0, 15, 40, 0.95));
+      backdrop-filter: blur(16px);
+      border-right: 1px solid rgba(31, 160, 255, 0.15);
+    }
+
+    /* ── FAQ SECTION ──────────────────────────────────────────── */
+    .faq-section {
+      width: 100%;
+      max-width: 860px;
+      margin-bottom: 60px;
+    }
+
+    .faq-section h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .faq-section h2 i { color: #1fa0ff; }
+
+    .faq-item {
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      transition: 0.3s ease;
+    }
+
+    .faq-item:hover {
+      border-color: rgba(31, 160, 255, 0.35);
+      background: rgba(31, 160, 255, 0.07);
+    }
+
+    .faq-question {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 22px;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+    }
+
+    .faq-question i {
+      color: #1fa0ff;
+      font-size: 14px;
+      transition: transform 0.3s ease;
+    }
+
+    .faq-item.open .faq-question i {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s ease;
+      padding: 0 22px;
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 200px;
+      padding: 0 22px 18px;
+    }
+
+    .faq-answer p {
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ── ANIMATED BACKGROUND ── -->
+  <div class="hero-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- ── PARTICLES ── -->
+  <div id="particles"></div>
+
+  <!-- ── NAVBAR ── -->
+  <nav class="navbar" style="position:sticky; top:0; z-index:1000;">
+    <div class="nav-logo">
+      <img src="Capture.PNG" alt="AiMSA Logo">
+      <span>AiMSA<br>Video Platform</span>
+    </div>
+
+    <form class="nav-search" id="nav-search-form">
+      <input type="search" id="nav-search-input" placeholder="Search videos…">
+      <button type="submit"><i class="fa fa-search"></i> Search</button>
+    </form>
+
+    <div class="nav-right">
+      <a href="videos.html" class="nav-icon" title="Browse Videos">
+        <i class="fa-solid fa-play-circle"></i>
+      </a>
+      <a href="#" class="nav-icon" title="Notifications">
+        <i class="fa-solid fa-bell"></i>
+      </a>
+      <div id="nav-auth">
+        <a href="sign_in.html" class="nav-btn btn-glow"><i class="fa-solid fa-right-to-bracket"></i> Sign In</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── SIDEBAR ── -->
+  <div class="sidebar">
+    <nav>
+      <ul>
+        <li><a href="index.html" class="active"><i class="fa fa-house"></i> Home</a></li>
+        <li><a href="videos.html"><i class="fa-solid fa-film"></i> Videos</a></li>
+        <li><a href="blog.html"><i class="fa fa-blog"></i> About AiMSA</a></li>
+        <li><a href="contact.html"><i class="fa fa-envelope"></i> Contact Us</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- ── MAIN CONTENT ── -->
+  <div class="home-page">
+
+
+
+    <!-- Hero text -->
+    <div class="hero-section">
+      <div class="hero-chips">
+        <span class="chip"><i class="fa-solid fa-brain"></i> AI &amp; ML Dept.</span>
+        <span class="chip"><i class="fa-solid fa-building-columns"></i> PCCOE, Pune</span>
+        <span class="chip"><i class="fa-brands fa-nvidia" style="color:#76b900"></i> NVIDIA Student Network</span>
+      </div>
+      <h1 class="hero-title">Welcome to<br><span class="hl">AiMSA Video Platform</span></h1>
+      <p class="hero-sub">
+        The central digital media hub for the Department of CSE (AI &amp; ML) at PCCOE, Pune.
+        Watch lectures, workshops, seminars and student activities — all in one place.
+      </p>
+      <div class="hero-actions">
+        <a href="videos.html" class="btn btn-glow"><i class="fa-solid fa-play"></i> Browse Videos</a>
+        <a href="sign_up.html" class="btn btn-glass" id="join-btn"><i class="fa-solid fa-user-plus"></i> Join AiMSA</a>
+        <a href="blog.html" class="btn btn-glass"><i class="fa-solid fa-circle-info"></i> About AiMSA</a>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <i class="fa-solid fa-video"></i>
+        <div class="stat-num" id="stat-videos">—</div>
+        <div class="stat-label">Videos</div>
+      </div>
+      <div class="stat-card">
+        <i class="fa-solid fa-eye"></i>
+        <div class="stat-num" id="stat-views">—</div>
+        <div class="stat-label">Total Views</div>
+      </div>
+      <div class="stat-card">
+        <i class="fa-solid fa-layer-group"></i>
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Categories</div>
+      </div>
+      <div class="stat-card">
+        <i class="fa-solid fa-star"></i>
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Community</div>
+      </div>
+    </div>
+
+    <!-- Features -->
+    <div class="features-section">
+      <h2><i class="fa-solid fa-sparkles"></i> Platform Features</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <i class="fa-solid fa-play-circle"></i>
+          <h4>HD Video Streaming</h4>
+          <p>Watch departmental content with the HTML5 native video player</p>
+        </div>
+        <div class="feature-card">
+          <i class="fa-solid fa-cloud-arrow-up"></i>
+          <h4>Club Member Upload</h4>
+          <p>AiMSA club members can upload and manage video content</p>
+        </div>
+        <div class="feature-card">
+          <i class="fa-solid fa-comments"></i>
+          <h4>Open Feedback</h4>
+          <p>Anyone can rate and leave feedback on all videos without an account</p>
+        </div>
+        <div class="feature-card">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <h4>Smart Search</h4>
+          <p>Find videos by title, category, uploader, or keyword</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="faq-section">
+      <h2><i class="fa-solid fa-circle-question"></i> Frequently Asked Questions</h2>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>How do I upload a video?</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">
+          <p>Only AiMSA club members can upload videos. Sign in with your club member account, then click the Upload button in the sidebar or the upload ring on the homepage.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>Do I need an account to watch videos?</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">
+          <p>No! Everyone can browse and watch videos without an account. Accounts are only needed for club members who upload content.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>What video formats are supported?</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">
+          <p>We support MP4, WebM, and MKV formats. MP4 is recommended for the best compatibility across all browsers.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>How can I join AiMSA?</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">
+          <p>Click the "Join AiMSA" button on the homepage or visit the Sign Up page. Membership is open to students of the CSE (AI &amp; ML) Department at PCCOE, Pune.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>Can I leave feedback on videos?</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">
+          <p>Yes! Anyone can rate and leave feedback on all videos without needing an account. Just open a video and scroll to the feedback section.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    // ── Particles ─────────────────────────────────────
+    function createParticles() {
+      const container = document.getElementById('particles');
+      for (let i = 0; i < 30; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const size = Math.random() * 5 + 2;
+        p.style.cssText = `
+        width: ${size}px;
+        height: ${size}px;
+        left: ${Math.random() * 100}%;
+        animation-duration: ${Math.random() * 10 + 8}s;
+        animation-delay: ${Math.random() * -12}s;
+        opacity: ${Math.random() * 0.5 + 0.2};
+      `;
+        container.appendChild(p);
+      }
+    }
+
+    // ── Stats counter animation ────────────────────────
+    function animateCount(el, target) {
+      let start = 0;
+      const step = target / 40;
+      const timer = setInterval(() => {
+        start += step;
+        if (start >= target) { el.textContent = target; clearInterval(timer); }
+        else el.textContent = Math.floor(start);
+      }, 30);
+    }
+
+    async function loadStats() {
+      try {
+        const res = await fetch('/api/videos');
+        if (res.ok) {
+          const vids = await res.json();
+          const totalViews = vids.reduce((s, v) => s + (v.views || 0), 0);
+          animateCount(document.getElementById('stat-videos'), vids.length);
+          animateCount(document.getElementById('stat-views'), totalViews);
+        }
+      } catch (_) {
+        document.getElementById('stat-videos').textContent = '0';
+        document.getElementById('stat-views').textContent = '0';
+      }
+    }
+
+    // ── Role-aware update ──────────────────────────────
+    function updateNavbar(user) {
+      const authArea = document.getElementById('nav-auth');
+      const joinBtn = document.getElementById('join-btn');
+      if (!authArea) return;
+      if (user) {
+        authArea.innerHTML = `
+        <span class="nav-user">
+          <i class="fa-solid fa-circle-user" style="color:#1fa0ff"></i>
+          ${user.name}
+          <span class="role-badge club-member">🎬 Club Member</span>
+        </span>
+        <span class="nav-signout" onclick="signOut()"><i class="fa-solid fa-right-from-bracket"></i></span>
+      `;
+        if (joinBtn) joinBtn.style.display = 'none';
+      } else {
+        authArea.innerHTML = `<a href="sign_in.html" class="nav-btn btn-glow"><i class="fa-solid fa-right-to-bracket"></i> Sign In</a>`;
+      }
+    }
+
+    // ── FAQ Toggle ──────────────────────────────────────
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      document.querySelectorAll('.faq-item.open').forEach(el => {
+        if (el !== item) el.classList.remove('open');
+      });
+      item.classList.toggle('open');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      createParticles();
+      loadStats();
+      // Override app.js updateNavbar for role-aware display on homepage
+      const origCheck = window.checkAuth;
+      fetch('/api/auth/me', { credentials: 'include' })
+        .then(r => r.ok ? r.json() : null)
+        .then(user => { updateNavbar(user); })
+        .catch(() => updateNavbar(null));
+    });
+  </script>
+</body>
+
+</html>
